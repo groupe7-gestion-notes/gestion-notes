@@ -1,0 +1,11 @@
+name: Tâche ou fonctionnalité
+description: Proposer une tâche ou une évolution
+labels: [feature]
+body:
+  - type: textarea
+    id: objectif
+    attributes: {label: Objectif}
+    validations: {required: true}
+  - type: textarea
+    id: criteres
+    attributes: {label: Critères d'acceptation, description: "Liste de cases à cocher"}
