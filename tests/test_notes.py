@@ -1,3 +1,5 @@
+import pytest
+
 from gestion_notes.notes import admis, mention, moyenne
 
 
@@ -22,3 +24,8 @@ def test_mention_excellent():
     assert mention(17.99) == "Très bien"
     assert mention(18) == "Excellent"
     assert mention(20) == "Excellent"
+
+
+def test_moyenne_liste_vide():
+    with pytest.raises(ValueError):
+        moyenne([])
