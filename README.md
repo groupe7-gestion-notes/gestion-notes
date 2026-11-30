@@ -47,6 +47,17 @@ python -m gestion_notes donnees/exemple.csv
 python -m gestion_notes donnees/exemple.csv --export classement.csv
 ```
 
+Exemple de sortie :
+
+```text
+  1  Carine        17.00  Très bien
+  2  Emmanuel      15.00  Bien
+  3  Bella         13.00  Assez bien
+  ...
+```
+
+Chaque ligne indique le rang, le nom, la moyenne et la mention.
+
 ## Tests
 
 ```bash
