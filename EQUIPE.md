@@ -4,4 +4,5 @@ Complétez une ligne par membre. Le login GitHub doit être celui qui apparaît 
 
 | Nom et prénom | Login GitHub | Spécialité | Rôle principal dans le projet |
 |---|---|---|---|
+| Alossa Ange | Alossa23784 | Développement full-stack | À définir |
 | | | | |
