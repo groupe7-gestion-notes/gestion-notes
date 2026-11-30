@@ -16,3 +16,14 @@ def test_mentions():
 def test_admis():
     assert admis(10)
     assert not admis(9.99)
+
+
+def test_moyenne_ponderee():
+    assert moyenne([10, 20], [1, 3]) == 17.5
+
+
+def test_moyenne_ponderee_longueurs_differentes():
+    import pytest
+
+    with pytest.raises(ValueError):
+        moyenne([10, 20], [1])
