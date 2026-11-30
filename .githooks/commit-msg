@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Refuse un message de commit qui ne suit pas Conventional Commits.
+# Exemple valide : feat(notes): moyenne pondérée
+msg_file="$1"
+first_line="$(head -n 1 "$msg_file")"
+
+# Messages générés par Git : on les laisse passer
+case "$first_line" in
+  Merge\ *|Revert\ *|fixup!\ *|squash!\ *) exit 0 ;;
+esac
+
+regex='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._/-]+\))?!?: .{3,}$'
+
+if ! printf '%s' "$first_line" | grep -Eq "$regex"; then
+  echo "✗ Message refusé : « $first_line »" >&2
+  echo "  Format attendu : type(portée facultative): description" >&2
+  echo "  Types : feat fix docs style refactor perf test build ci chore revert" >&2
+  echo "  Exemple : feat(notes): moyenne pondérée" >&2
+  exit 1
+fi
+
+if [ "${#first_line}" -gt 100 ]; then
+  echo "✗ Première ligne trop longue (${#first_line} > 100 caractères)." >&2
+  exit 1
+fi
