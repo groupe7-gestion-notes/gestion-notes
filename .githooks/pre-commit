@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Refuse : fichier .env, clé privée, fichier de plus de 5 Mo.
+max_bytes=$((5 * 1024 * 1024))
+status=0
+
+while IFS= read -r -d '' file; do
+  base="$(basename "$file")"
+
+  case "$base" in
+    .env|.env.*)
+      if [ "$base" != ".env.example" ]; then
+        echo "✗ Fichier d'environnement interdit : $file" >&2; status=1
+      fi ;;
+    id_rsa|id_dsa|id_ecdsa|id_ed25519|*.pem|*.key|*.p12|*.pfx)
+      echo "✗ Fichier de clé interdit : $file" >&2; status=1 ;;
+  esac
+
+  if git show ":$file" 2>/dev/null | head -c 200000 | grep -aq -- '-----BEGIN [A-Z ]*PRIVATE KEY-----'; then
+    echo "✗ Clé privée détectée dans : $file" >&2; status=1
+  fi
+
+  size="$(git cat-file -s ":$file" 2>/dev/null || echo 0)"
+  if [ "$size" -gt "$max_bytes" ]; then
+    echo "✗ Fichier de plus de 5 Mo : $file ($((size / 1024 / 1024)) Mo)" >&2; status=1
+  fi
+done < <(git diff --cached --name-only --diff-filter=ACM -z)
+
+exit $status
