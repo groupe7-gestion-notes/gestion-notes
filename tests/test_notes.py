@@ -38,3 +38,20 @@ def test_moyenne_ponderee():
 def test_moyenne_ponderee_longueurs_differentes():
     with pytest.raises(ValueError):
         moyenne([10, 20], [1])
+
+
+@pytest.mark.parametrize(
+    ("moyenne_obtenue", "attendu"),
+    [
+        (9.99, "Ajourné"),
+        (10, "Passable"),
+        (11.99, "Passable"),
+        (12, "Assez bien"),
+        (13.99, "Assez bien"),
+        (14, "Bien"),
+        (15.99, "Bien"),
+        (16, "Très bien"),
+    ],
+)
+def test_mentions_aux_bornes(moyenne_obtenue, attendu):
+    assert mention(moyenne_obtenue) == attendu
