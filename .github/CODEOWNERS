@@ -1,0 +1,8 @@
+# Chaque ligne désigne les relecteurs automatiques. La dernière règle qui correspond l'emporte.
+*                     @Alossa23784 @christelle-2006
+/.github/             @Alossa23784 @christelle-2006
+/.github/workflows/   @alima-hub @Alossa23784
+/.githooks/           @daodoz @alima-hub
+/gestion_notes/       @daodoz @ANGE-DARLENE
+/tests/               @daodoz @ANGE-DARLENE
+/EQUIPE.md            @christelle-2006

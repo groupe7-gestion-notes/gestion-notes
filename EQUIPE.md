@@ -4,4 +4,6 @@ Complétez une ligne par membre. Le login GitHub doit être celui qui apparaît 
 
 | Nom et prénom | Login GitHub | Spécialité | Rôle principal dans le projet |
 |---|---|---|---|
-| | | | |
+| Enyegue Eloundou Marie Christelle | christelle-2006 | Réseaux et sécurité informatique | Propriétaire de l'organisation ; wiki, fichiers d'organisation, README, fusions et release |
+| Ekondo Dawson Vanel | daodoz | Réseaux et sécurité informatique | Propriétaire de l'organisation ; hooks Git, mention Excellent, moyenne vide |
+| Justin Alima | alima-hub | Réseaux et sécurité informatique | Propriétaire de l'organisation ; intégration continue, moyenne pondérée, export JSON |
