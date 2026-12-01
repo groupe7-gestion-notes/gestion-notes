@@ -30,5 +30,7 @@ def lire_csv(chemin):
                 continue
             nom, *notes = ligne
             nom = nom.strip()
+            if nom in etudiants:
+                raise ValueError(f"Ligne {numero} : nom en double dans le CSV : {nom}")
             etudiants[nom] = [_convertir(n, numero, nom) for n in notes if n.strip()]
     return etudiants
