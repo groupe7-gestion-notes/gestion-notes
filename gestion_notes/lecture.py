@@ -14,5 +14,8 @@ def lire_csv(chemin):
             if not ligne or ligne[0].startswith("#"):
                 continue
             nom, *notes = ligne
-            etudiants[nom.strip()] = [float(n.replace(",", ".")) for n in notes if n.strip()]
+            nom = nom.strip()
+            if nom in etudiants:
+                raise ValueError(f"Nom en double dans le CSV : {nom}")
+            etudiants[nom] = [float(n.replace(",", ".")) for n in notes if n.strip()]
     return etudiants
