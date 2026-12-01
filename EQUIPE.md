@@ -5,3 +5,5 @@ Complétez une ligne par membre. Le login GitHub doit être celui qui apparaît 
 | Nom et prénom | Login GitHub | Spécialité | Rôle principal dans le projet |
 |---|---|---|---|
 | | | | |
+| Ekondo Dawson Vanel | daodoz | Réseaux et sécurité informatique | Propriétaire de l'organisation ; hooks Git, mention Excellent, moyenne vide |
+| Ekondo Dawson Vanel | daodoz | Réseaux et sécurité informatique | Propriétaire de l'organisation ; hooks Git, mention Excellent, moyenne vide |
