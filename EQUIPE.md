@@ -4,4 +4,4 @@ Complétez une ligne par membre. Le login GitHub doit être celui qui apparaît 
 
 | Nom et prénom | Login GitHub | Spécialité | Rôle principal dans le projet |
 |---|---|---|---|
-| | | | |
+| Enyegue Eloundou Marie Christelle | christelle-2006 | Cybersécurité et hacking éthique | Wiki, fichiers d'organisation, README, fusions et release |
